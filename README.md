@@ -30,20 +30,6 @@ python -m uvicorn app.main:app --reload --port 8001
 
 Use Python 3.12 for the backend. Python 3.14 can fail to install `scikit-learn`, which prevents `uvicorn` and the rest of the backend dependencies from being set up correctly.
 
-### Sync Latest Movies From TMDB
-```bash
-cd backend
-# Windows PowerShell
-$env:TMDB_API_READ_ACCESS_TOKEN="your_tmdb_read_access_token"
-python scripts/data_ingestion.py --source tmdb --pages 2 --max-movies 60 --region US --language en-US
-python scripts/preprocess.py
-python scripts/train.py
-```
-
-`data_ingestion.py` can now pull current movies from TMDB and store them in `backend/app/data/movies_raw.json`.
-That keeps the project in the MLOps pattern: TMDB is the ingestion source, while preprocessing, training, evaluation, and serving still happen in this repo.
-
-If you prefer the old static sample catalog, keep using `python scripts/data_ingestion.py` without `--source tmdb`.
 
 ### Sync Latest Movies From Watchmode
 ```bash
