@@ -1,0 +1,24 @@
+stages:
+  ingest:
+    cmd: python scripts/data_ingestion.py
+    deps:
+      - scripts/data_ingestion.py
+      - params.yaml
+    outs:
+      - app/data/movies_raw.json
+  preprocess:
+    cmd: python scripts/preprocess.py
+    deps:
+      - scripts/preprocess.py
+      - app/data/movies_raw.json
+      - params.yaml
+    outs:
+      - app/data/movies_processed.json
+  train:
+    cmd: python scripts/train.py
+    deps:
+      - scripts/train.py
+      - app/data/movies_processed.json
+      - params.yaml
+    outs:
+      - app/models/recommender.joblib

@@ -1,0 +1,32 @@
+project:
+  name: CineMatch AI
+  top_k_default: 12
+  similar_k_default: 8
+
+ingestion:
+  source: local
+  tmdb_sources:
+    - popular
+    - now_playing
+    - upcoming
+  tmdb_pages: 2
+  tmdb_max_movies: 60
+  tmdb_language: en-US
+  tmdb_region: US
+  watchmode_days_back: 120
+
+training:
+  random_seed: 42
+  tfidf_max_features: 5000
+  genre_weight: 1.2
+  mood_weight: 1.0
+  popularity_weight: 0.2
+  interaction_weight: 0.3
+  content_weight: 0.5
+
+paths:
+  raw_movies_json: app/data/movies_raw.json
+  processed_movies_json: app/data/movies_processed.json
+  model_artifact: app/models/recommender.joblib
+  watchlist_store: app/data/watchlist.json
+  click_log: app/data/click_log.json
